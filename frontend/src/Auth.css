@@ -1,0 +1,129 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: radial-gradient(circle at top, #1b2852, #080d1b 65%);
+  font-family: 'Inter', sans-serif;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 42px;
+  background: #151f38;
+  border: 1px solid #344064;
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+}
+
+.auth-logo {
+  text-align: center;
+  font-size: 29px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 35px;
+}
+
+.auth-logo span {
+  color: #9c8cff;
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+  color: white;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.auth-heading p {
+  color: #aab3ca;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.auth-field {
+  margin-bottom: 20px;
+}
+
+.auth-field label {
+  display: block;
+  color: #dce2f2;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 14px;
+  background: #0d1427;
+  border: 1px solid #344064;
+  border-radius: 9px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-field input:focus {
+  border-color: #9c8cff;
+}
+
+.auth-field input::placeholder {
+  color: #78839f;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #7665f5, #a18bff);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-submit:hover {
+  opacity: 0.9;
+}
+
+.auth-switch {
+  text-align: center;
+  color: #aab3ca;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.auth-switch button {
+  background: none;
+  border: none;
+  color: #a99dff;
+  font-weight: 700;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+.auth-footer {
+  text-align: center;
+  color: #78839f;
+  font-size: 10px;
+  margin-top: 30px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-heading h1 {
+    font-size: 23px;
+  }
+}
