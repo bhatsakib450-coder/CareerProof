@@ -1,8 +1,18 @@
+import os
+from dotenv import load_dotenv
+from pathlib import Path
 from passlib.context import CryptContext
 from jose import jwt
 from datetime import datetime, timedelta, timezone
 
-SECRET_KEY = "***REMOVED***"
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(env_path)
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY is missing from .env file")
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

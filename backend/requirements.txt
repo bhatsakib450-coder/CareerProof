@@ -1,2 +1,13 @@
-google-genai
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+pg8000
+pydantic
+python-jose[cryptography]
+passlib
 python-dotenv
+google-genai
+groq
+pypdf
+python-multipart
