@@ -11,3 +11,4 @@ google-genai
 groq
 pypdf
 python-multipart
+email-validator
