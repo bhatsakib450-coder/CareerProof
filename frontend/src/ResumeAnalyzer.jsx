@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 
-const API_URL = 'https://careerproof-dash-api.onrender.com'
+const API_URL = 'https://https://careerproof-api.onrender.com'
 
 function ResumeAnalyzer({ onNext }) {
   const [file, setFile] = useState(null)
