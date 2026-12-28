@@ -23,14 +23,14 @@ if DATABASE_URL.startswith("postgresql://"):
         1
     )
 
-
 engine = create_engine(
     DATABASE_URL.split("?")[0],
     connect_args={
         "ssl_context": ssl.create_default_context()
-    }
+    },
+    pool_pre_ping=True,
+    pool_recycle=300,
 )
-
 
 SessionLocal = sessionmaker(
     autocommit=False,
