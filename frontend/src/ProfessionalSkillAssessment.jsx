@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = 'https://careerproof-dash-api.onrender.com'
 
 const ratingOptions = ['Advanced', 'Intermediate', 'Basic', 'Not Studied']
 

@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://careerproof-dash-api.onrender.com";
 
 // Register User
 export async function registerUser(userData) {
