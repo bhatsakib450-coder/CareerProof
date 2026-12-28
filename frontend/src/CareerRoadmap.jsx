@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import LearningLessons from './LearningLessons'
 
-const API_URL = 'https://https://careerproof-api.onrender.com'
+const API_URL = 'https://careerproof-dash-api.onrender.com'
 
 const projectIdeas = {
   HTML: 'Build a personal portfolio website using semantic HTML.',
