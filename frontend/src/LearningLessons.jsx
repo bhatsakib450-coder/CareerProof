@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 
-const API_URL = 'https://https://careerproof-api.onrender.com'
+const API_URL = 'https://careerproof-api.onrender.com'
 
 const starterHTML = `<!DOCTYPE html>
 <html>
