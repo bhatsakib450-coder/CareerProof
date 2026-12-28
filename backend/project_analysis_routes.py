@@ -1,4 +1,5 @@
 
+import os
 import json
 import base64
 import urllib.request
@@ -78,17 +79,30 @@ class ProjectAnalysisRequest(BaseModel):
 # GitHub API Request
 def github_request(api_url):
 
+    github_token = os.getenv("GITHUB_TOKEN")
+
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "CareerProof-Project-Analyzer"
+    }
+
+    if github_token:
+        headers["Authorization"] = f"Bearer {github_token}"
+
     request = urllib.request.Request(
         api_url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "CareerProof-Project-Analyzer"
-        }
+        headers=headers
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=15) as response:
-            return json.loads(response.read().decode("utf-8"))
+        with urllib.request.urlopen(
+            request,
+            timeout=15
+        ) as response:
+
+            return json.loads(
+                response.read().decode("utf-8")
+            )
 
     except urllib.error.HTTPError as e:
 
@@ -98,10 +112,23 @@ def github_request(api_url):
                 detail="Repository not found or it is private."
             )
 
-        if e.code == 403:
+        if e.code == 401:
             raise HTTPException(
-                status_code=429,
-                detail="GitHub API rate limit reached. Please try later."
+                status_code=500,
+                detail="GitHub authentication failed. Please check GITHUB_TOKEN in Render."
+            )
+
+        if e.code == 403:
+
+            if e.headers.get("X-RateLimit-Remaining") == "0":
+                raise HTTPException(
+                    status_code=429,
+                    detail="GitHub API rate limit reached. Please try later."
+                )
+
+            raise HTTPException(
+                status_code=403,
+                detail="GitHub denied the request. Please check repository access and token permissions."
             )
 
         raise HTTPException(
@@ -126,7 +153,10 @@ def analyze_project(
 
     parsed_url = urlparse(str(data.github_url))
 
-    if parsed_url.hostname not in ["github.com", "www.github.com"]:
+    if parsed_url.hostname not in [
+        "github.com",
+        "www.github.com"
+    ]:
         raise HTTPException(
             status_code=400,
             detail="Please provide a valid GitHub repository URL."
@@ -146,7 +176,9 @@ def analyze_project(
     owner, repo = parts
     repo = repo.removesuffix(".git")
 
-    api_base = f"https://api.github.com/repos/{owner}/{repo}"
+    api_base = (
+        f"https://api.github.com/repos/{owner}/{repo}"
+    )
 
     repository = github_request(api_base)
 
@@ -167,9 +199,13 @@ def analyze_project(
 
         readme_text = base64.b64decode(
             readme.get("content", "")
-        ).decode("utf-8", errors="replace")
+        ).decode(
+            "utf-8",
+            errors="replace"
+        )
 
     except HTTPException as e:
+
         if e.status_code != 404:
             raise
 
@@ -186,7 +222,11 @@ def analyze_project(
         )
 
     if not any(
-        name.lower() in ["license", "license.md", "license.txt"]
+        name.lower() in [
+            "license",
+            "license.md",
+            "license.txt"
+        ]
         for name in file_names
     ):
         suggestions.append(
@@ -194,7 +234,11 @@ def analyze_project(
         )
 
     if not any(
-        name.lower() in ["test", "tests", "__tests__"]
+        name.lower() in [
+            "test",
+            "tests",
+            "__tests__"
+        ]
         for name in file_names
     ):
         suggestions.append(
@@ -231,6 +275,7 @@ def analyze_project(
 
     # Save analysis in database
     try:
+
         history_record = ProjectAnalysisHistory(
             user_id=current_user.id,
             project_name=project_data["name"] or "Unknown Project",
@@ -253,8 +298,13 @@ def analyze_project(
         db.refresh(history_record)
 
     except Exception as e:
+
         db.rollback()
-        print("PROJECT ANALYSIS SAVE ERROR:", repr(e))
+
+        print(
+            "PROJECT ANALYSIS SAVE ERROR:",
+            repr(e)
+        )
 
         raise HTTPException(
             status_code=500,
