@@ -53,7 +53,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://careerproof-1.vercel.app",
+        "https://career-proof-one.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
