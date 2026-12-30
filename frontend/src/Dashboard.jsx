@@ -4,6 +4,7 @@ import ResumeAnalyzer from './ResumeAnalyzer'
 import SkillGapAnalyzer from './SkillGapAnalyzer'
 import CareerRoadmap from './CareerRoadmap'
 import ProjectAnalysis from './ProjectAnalysis'
+import './Dashboard.css'
 
 const flowSteps = [
   { id: 'resume', label: 'Resume Analyzer' },
@@ -14,8 +15,6 @@ const flowSteps = [
 
 function Dashboard({ user, onLogout }) {
   const [activePage, setActivePage] = useState('dashboard')
-
-  // Store the completed skill assessment for the next steps.
   const [assessmentData, setAssessmentData] = useState(null)
 
   const accessToken = localStorage.getItem('access_token')
@@ -55,7 +54,6 @@ function Dashboard({ user, onLogout }) {
     }
   ]
 
-  // Receive assessment data and move to Career Roadmap.
   const handleAssessmentNext = (data) => {
     if (!data || !data.careerId || !data.assessmentId) {
       alert('Assessment information is incomplete. Please try again.')
@@ -73,7 +71,6 @@ function Dashboard({ user, onLogout }) {
   }
 
   const goToNextStep = () => {
-    // Skill Gap Analyzer must use its own assessment button.
     if (activePage === 'skill-gap') {
       return
     }
@@ -279,67 +276,45 @@ function Dashboard({ user, onLogout }) {
   }
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: '#f5f7fb',
-      fontFamily: 'Arial, sans-serif',
-      padding: '30px'
-    }}>
-      <header style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '15px'
-      }}>
-        <h2 style={{ color: '#172554' }}>
-          Career<span style={{ color: '#2563eb' }}>Proof</span>
+    <div className="dashboard-page">
+
+      <header className="dashboard-header">
+        <h2 className="dashboard-logo">
+          Career<span>Proof</span>
         </h2>
 
-        <button onClick={onLogout} style={{
-          padding: '10px 20px',
-          background: '#ffffff',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          cursor: 'pointer'
-        }}>
+        <button
+          onClick={onLogout}
+          className="dashboard-logout"
+        >
           Log Out
         </button>
       </header>
 
-      <main style={{ maxWidth: '1100px', margin: '50px auto' }}>
-        <h1 style={{ color: '#172554' }}>
+      <main className="dashboard-main">
+
+        <h1 className="dashboard-welcome">
           Welcome, {user?.full_name || 'User'}! 👋
         </h1>
 
-        <p style={{ color: '#64748b', fontSize: '16px' }}>
+        <p className="dashboard-description">
           Your career journey starts here. Let's build your future.
         </p>
 
-        <div style={{
-          background: '#ffffff',
-          padding: '25px',
-          borderRadius: '15px',
-          marginTop: '30px',
-          boxShadow: '0 3px 15px rgba(0,0,0,0.05)'
-        }}>
-          <h2 style={{ color: '#172554' }}>Your Career Dashboard</h2>
+        <div className="dashboard-intro">
+          <h2>Your Career Dashboard</h2>
 
-          <p style={{ color: '#64748b' }}>
+          <p>
             Analyze your skills, improve your resume and prepare for your career.
           </p>
         </div>
 
-        <h2 style={{ color: '#172554', marginTop: '40px' }}>
+        <h2 className="dashboard-section-title">
           Explore Features
         </h2>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '20px',
-          marginTop: '20px'
-        }}>
+        <div className="dashboard-feature-grid">
+
           {features.map((feature) => (
             <div
               key={feature.title}
@@ -348,35 +323,26 @@ function Dashboard({ user, onLogout }) {
                   setActivePage(feature.action)
                 }
               }}
-              style={{
-                background: '#ffffff',
-                padding: '25px',
-                borderRadius: '15px',
-                boxShadow: '0 3px 15px rgba(0,0,0,0.05)',
-                cursor: 'pointer',
-                transition: 'transform 0.2s, box-shadow 0.2s'
-              }}
+              className="dashboard-feature-card"
             >
-              <div style={{ fontSize: '35px' }}>
+              <div className="dashboard-feature-icon">
                 {feature.icon}
               </div>
 
-              <h3 style={{ color: '#172554' }}>
-                {feature.title}
-              </h3>
+              <h3>{feature.title}</h3>
 
-              <p style={{ color: '#64748b', lineHeight: '1.6' }}>
-                {feature.description}
-              </p>
+              <p>{feature.description}</p>
 
-              <small style={{
-                color: feature.status === 'Optional' ? '#64748b' : '#16a34a',
-                fontWeight: 'bold'
-              }}>
+              <small
+                className={`dashboard-feature-status ${
+                  feature.status === 'Optional' ? 'optional' : ''
+                }`}
+              >
                 {feature.status}
               </small>
             </div>
           ))}
+
         </div>
       </main>
     </div>
