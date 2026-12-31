@@ -1,4 +1,3 @@
-
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -14,6 +13,7 @@ from pypdf import PdfReader
 from io import BytesIO
 from datetime import datetime, timezone
 import random
+import re
 
 from database import engine, Base, get_db
 from models import (
@@ -256,6 +256,60 @@ async def analyze_resume(
         raise HTTPException(
             status_code=400,
             detail="No readable text found in this PDF."
+        )
+
+    # Validate that the uploaded PDF contains resume/CV-like content.
+
+    normalized_text = re.sub(r"\s+", " ", resume_text).lower()
+
+    if len(normalized_text) < 100:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid Document. Please upload a valid Resume or CV."
+        )
+
+    resume_section_patterns = [
+        r"\b(education|academic background|qualification|degree|university|college)\b",
+        r"\b(work experience|professional experience|employment history|experience)\b",
+        r"\b(skills|technical skills|core competencies|key skills)\b",
+        r"\b(projects|academic projects|personal projects)\b",
+        r"\b(professional summary|career objective|profile summary|about me)\b",
+        r"\b(certifications|certificates|training|courses)\b",
+    ]
+
+    resume_section_count = sum(
+        1 for pattern in resume_section_patterns
+        if re.search(pattern, normalized_text)
+    )
+
+    receipt_invoice_patterns = [
+        r"\binvoice\b",
+        r"\breceipt\b",
+        r"\bsubtotal\b",
+        r"\bamount due\b",
+        r"\btotal due\b",
+        r"\btax invoice\b",
+        r"\bpayment method\b",
+        r"\btransaction id\b",
+        r"\bbill to\b",
+        r"\bunit price\b",
+    ]
+
+    receipt_invoice_count = sum(
+        1 for pattern in receipt_invoice_patterns
+        if re.search(pattern, normalized_text)
+    )
+
+    if receipt_invoice_count >= 2 and resume_section_count < 2:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid Document. This appears to be a receipt or invoice. Please upload a valid Resume or CV."
+        )
+
+    if resume_section_count < 2:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid Document. Please upload a valid Resume or CV containing sections such as education, experience, skills, or projects."
         )
 
     skill_list = [
